@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghitung Biaya Parkir</title>
+</head>
+<style>
+    * {
+        padding: 0px;
+        margin: 0px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .container {
+        width: 40%;
+        margin: 10px auto;
+        border: 1px solid black;
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    label,
+    input {
+        margin-bottom: 5px;
+    }
+</style>
+
+<body>
+    <h1>Menghitung Biaya Parkir</h1>
+    <div class="container">
+        <label for="">Jam Masuk: <input type="number" id="masuk"></label>
+        <br>
+        <label for="">Jam Keluar: <input type="number" id="keluar"></label>
+        <button onclick="hitung()">Hitung Biaya</button>
+        <p>Tarif Parkir: <span id="tarif"></span></p>
+    </div>
+</body>
+<script>
+    function hitungWaktu() {
+        let masuk = document.getElementById("masuk").value
+        let keluar = document.getElementById("keluar").value
+        return keluar - masuk
+    }
+    function hitungTarif() {
+        let waktu = hitungWaktu()
+        let biaya = 0
+        if (waktu > 1) {
+            biaya = (waktu - 1) * 2000 + 3000
+        } else {
+            biaya = 3000
+        }
+        return biaya
+    }
+
+    function hitung() {
+        let biaya = hitungTarif()
+        document.getElementById("tarif").innerHTML = biaya + " Rupiah"
+    }
+</script>
+
+</html>

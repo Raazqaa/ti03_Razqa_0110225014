@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menghitung Kurs Rupiah</title>
+</head>
+<style>
+    * {
+        padding: 0px;
+        margin: 0px;
+        box-sizing: border-box;
+    }
+
+    h1 {
+        text-align: center;
+    }
+
+    .container {
+        width: 40%;
+        margin: auto;
+        border: 1px solid black;
+        padding: 5px;
+        border-radius: 10px;
+    }
+
+    input {
+        width: 240px;
+        padding: 5px 10px;
+    }
+
+    button {
+        padding: 5px 10px;
+    }
+
+    p {
+        margin: 5px;
+    }
+</style>
+
+<body>
+    <h1>Menghitung Kurs Rupiah</h1>
+    <div class="container">
+        <input type="number" id="rupiah" placeholder="Masukan Nominal dalam Rupiah">
+        <button onclick="hitung()" id="hitung">Hitung</button>
+        <p>Nilai Dalam Dolar: <span id="dolar">0$</span></p>
+    </div>
+</body>
+<script>
+    function hitung() {
+        let rupiah = document.getElementById("rupiah").value;
+        let hasil = rupiah / 14.650
+        let dolar = document.getElementById('dolar')
+        dolar.innerHTML = hasil + "$"
+    }
+</script>
+
+</html>
