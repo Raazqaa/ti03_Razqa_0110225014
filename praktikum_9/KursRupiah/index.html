@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+            margin-top: 80px;
+            font-size: 40px;
+        }
+
+        .container label {
+            margin-bottom: 10px;
+        }
+    </style>
+    <title>Nilai Tukar Rupiah</title>
+</head>
+
+<body>
+    <div class="container">
+        <label for="">Masukan Nilai: <input type="number" id="inputValue" onchange="hitung()"></label>
+        <label for="">Mata Uang:
+            <select name="mataUang" id="mataUang" onchange="hitung()">
+                <option value="1">Dollar US</option>
+                <option value="2">Dollar Singapore</option>
+                <option value="3">Ringgit Malaysia</option>
+                <option value="4">Yen Jepang</option>
+                <option value="5">Euro</option>
+                <option value="6">Riyal Arab Saudi</option>
+            </select>
+        </label>
+        <label for="">Nilai Dalam Rupiah: Rp<span id="rupiahValue"> 0</span></label>
+    </div>
+</body>
+<script>
+    function hitung() {
+        let inputValue = document.getElementById("inputValue").value
+        let mataUang = document.getElementById("mataUang").value
+
+        if (mataUang == '1') {
+            let hasil = parseInt(inputValue) * 9.915
+            document.getElementById("rupiahValue").innerHTML = Math.floor(hasil * 1000) / 1000
+        } else if (mataUang == '2') {
+            let hasil = parseInt(inputValue) * 13.472
+            document.getElementById("rupiahValue").innerHTML = Math.floor(hasil * 1000) / 1000
+        } else if (mataUang == '3') {
+            let hasil = parseInt(inputValue) * 874
+            document.getElementById("rupiahValue").innerHTML = Math.floor(hasil * 1000) / 1000
+        } else if (mataUang == '4') {
+            let hasil = parseInt(inputValue) * 120
+            document.getElementById("rupiahValue").innerHTML = Math.floor(hasil * 1000) / 1000
+        } else if (mataUang == '5') {
+            let hasil = parseInt(inputValue) * 15.888
+            document.getElementById("rupiahValue").innerHTML = Math.floor(hasil * 1000) / 1000
+        } else {
+            let hasil = parseInt(inputValue) * 3.592
+            document.getElementById("rupiahValue").innerHTML = Math.floor(hasil * 1000) / 1000
+        }
+    }
+</script>
+
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormValidation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-color: #243b55;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: #ffffff;
+            width: 360px;
+            padding: 30px 28px;
+            border-radius: 18px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .box {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 16px;
+        }
+
+        .box input {
+            width: 100%;
+            padding: 13px 14px;
+            border-radius: 12px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+            background: #f9f9f9;
+        }
+
+        .box input:focus {
+            border-color: #2a5298;
+            background: #fff;
+        }
+
+        .box input::placeholder {
+            color: #999;
+        }
+
+        .error {
+            font-size: 12px;
+            color: #e74c3c;
+            margin-top: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 12px;
+            background-color: #1e3c72;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hasil {
+            margin-top: 20px;
+            padding: 14px;
+            background: #f1f4ff;
+            border-radius: 12px;
+            font-size: 14px;
+            color: #333;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <form id="FormTiket">
+            <div class="box">
+                <input type="text" id="nama" placeholder="Nama Lengkap">
+                <span class="error" id="errorNama"></span>
+            </div>
+            <div class="box">
+                <input type="text" id="email" placeholder="Email Aktif">
+                <span class="error" id="errorEmail"></span>
+            </div>
+            <div class="box">
+                <input type="text" id="time" placeholder="Waktu Keberangkatan">
+                <span class="error" id="errorTime"></span>
+            </div>
+            <div class="box">
+                <input type="text" id="tujuan" placeholder="Tempat Tujuan">
+                <span class="error" id="errorTujuan"></span>
+            </div>
+            <div class="box">
+                <input type="number" id="tiket" placeholder="Jumlah Tiket">
+                <span class="error" id="errorTiket"></span>
+            </div>
+            <div class="box">
+
+                <button type="submit">Submit</button>
+            </div>
+        </form>
+        <div class="hasil" id="hasil">
+
+        </div>
+    </div>
+</body>
+<script>
+    document.getElementById("FormTiket").addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        let nama = document.getElementById("nama").value;
+        let email = document.getElementById("email").value;
+        let time = document.getElementById("time").value;
+        let tujuan = document.getElementById("tujuan").value;
+        let tiket = document.getElementById("tiket").value;
+
+        let valid = true;
+
+        document.getElementById("errorNama").innerHTML = "";
+        document.getElementById("errorEmail").innerHTML = "";
+        document.getElementById("errorTime").innerHTML = "";
+        document.getElementById("errorTujuan").innerHTML = "";
+        document.getElementById("errorTiket").innerHTML = "";
+
+        if (nama == "" || nama.length > 30) {
+            document.getElementById("errorNama").innerHTML =
+                "Nama wajib diisi dan maksimal 30 karakter!";
+            valid = false;
+        }
+
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (email == "" || !emailPattern.test(email)) {
+            document.getElementById("errorEmail").innerHTML =
+                "Email tidak valid!";
+            valid = false;
+        }
+
+        let timePattern = /^([01][0-9]|2[0-3])\.([0-5][0-9])$/;
+        if (time == "" || !timePattern.test(time)) {
+            document.getElementById("errorTime").innerHTML =
+                "Format waktu harus HH.MM (00.00 - 23.59)";
+            valid = false;
+        }
+
+        if (tujuan == "") {
+            document.getElementById("errorTujuan").innerHTML =
+                "Tujuan wajib diisi!";
+            valid = false;
+        }
+
+        if (tiket == "" || tiket < 1 || tiket > 10) {
+            document.getElementById("errorTiket").innerHTML =
+                "Jumlah tiket antara 1 - 10!";
+            valid = false;
+        }
+
+        if (valid) {
+            let hasil = document.getElementById("hasil");
+            hasil.style.display = "block";
+            hasil.innerHTML = `
+                <h3>Data Pemesanan</h3>
+                <p><b>Nama:</b> ${nama}</p>
+                <p><b>Email:</b> ${email}</p>
+                <p><b>Jam:</b> ${time}</p>
+                <p><b>Tujuan:</b> ${tujuan}</p>
+                <p><b>Jumlah Tiket:</b> ${tiket}</p>
+            `;
+        } else {
+            document.getElementById("hasil").style.display = "none";
+            document.getElementById("hasil").innerHTML = "";
+        }
+    });
+</script>
+
+
+</html>
